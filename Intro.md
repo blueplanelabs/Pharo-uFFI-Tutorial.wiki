@@ -4,7 +4,7 @@ FFI significa **Interfaz de Función Foránea** (_Foreign Function Interface_) y
 
 Estos recursos externos normalmente son librerías compartidas, que toman la forma de ficheros `.so` en Linux, ficheros `.dll` en Windows o `.dylib` en Mac OS.
 
-## Problemática
+# Problemática que resuelve
 
 El uso de código externo mediante FFI es muy diferente a otras situaciones a las que estamos acostumbrados, como el "include" de código fuente, llamadas a bibliotecas de terceros o al código de las bibliotecas que forman parte del entorno de desarrollo del lenguaje de programación que utilizamos. En todos estos casos, el compilador puede enlazar (_linkar_) estos diferentes códigos y estructuras de datos ya que tienen una _interfaz binaria_ (_Application Binary Interface_ o ABI, en inglés) compatible.
 
