@@ -74,7 +74,7 @@ El problema del marshalling es que para interpretar correctamente el significado
 
 Por ejemplo, el valor C integer 0x0000000 (cuatro 0x00 seguidos) puede interpretarse como el small integer 0, el objeto `false` o un puntero `null` —dependiendo de la regla de marshalling seleccionada para realizar la inferencia del tipo. 
 
-# Bibliotecas
+# Bibliotecas multiplataforma
 
 Las bibliotecas suelen cambiar de nombre y localización en cada plataforma, con lo que se nos plantea el problema de cómo conseguir que nuestros bindings sean independientes de la plataforma.
 
@@ -135,3 +135,36 @@ ticksSinceStartWithMyLibC
 ```
 
 De esta forma, este código funcionará en las 3 plataformas sin necesidad de repetir la misma declaración de binding.
+
+# Búsqueda de bibliotecas
+
+Los métodos `unixModuleName`, `win32ModuleName` y `macModuleName` nos permiten buscar las bibliotecas con diferentes estrategias según la plataforma.
+
+Por defecto, si estos métodos retornan paths relativos la búsqueda se realizará a partir del directorio por defecto de bibliotecas en el sistema o adyacente al directorio de la VM utilizada. Si el valor retornado es un path absoluto, entonces se ignoran los directorios por defecto de la plataforma y la búsqueda se realizan únicamente en ese path específico.
+
+Por ejemplo, para limitar la búsqueda de `libc.so.6` en el directorio `/usr/bin` podemos definir el método `unixModuleName` de esta manera:
+
+```Smalltalk
+MyLibC >> unixModuleName [
+^ '/usr/bin/libc.so.6'
+]
+```
+
+Ejemplos más complejos permiten buscar las bibliotecas en diferentes localizaciones potenciales (por ejemplo, utilizadas por distintas distribuciones de Linux):
+
+```Smalltalk
+CairoLibrary >> unixModuleName [
+
+    "On different flavors of Linux, the path to the library may
+differ, depending on the distro and whether the system is 32- or
+64-bit."
+
+    #(
+        '/usr/lib/i386-linux-gnu/libcairo.so.2'
+        '/usr/lib32/libcairo.so.2'
+        '/usr/lib/libcairo.so.2' )
+    do: [ :path |
+        path asFileReference exists ifTrue: [ ^ path ] ].
+    self error: 'Cannot locate Cairo library. Please check that it is installed on your system.'
+]
+```
