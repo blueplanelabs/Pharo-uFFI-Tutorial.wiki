@@ -133,3 +133,5 @@ ticksSinceStartWithMyLibC
 
 	^ self ffiCall: #( uint clock #(  ) ) library: MyLibC
 ```
+
+De esta forma, este código funcionará en las 3 plataformas sin necesidad de repetir la misma declaración de binding.
