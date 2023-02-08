@@ -166,5 +166,51 @@ differ, depending on the distro and whether the system is 32- or
     do: [ :path |
         path asFileReference exists ifTrue: [ ^ path ] ].
     self error: 'Cannot locate Cairo library. Please check that it is installed on your system.'
+
 ]
 ```
+
+# Compartiendo bibliotecas entre bindings
+
+Es posible definir varios bindings para funciones de una misma biblioteca.
+
+Por ejemplo, la función `time` también se encuentra en la biblioteca `libc`:
+
+```Smalltalk
+FFITutorial class >> time [
+    ^ self ffiCall: #( uint time( NULL ) ) library: MyLibC
+]
+```
+
+Ahora nuestros dos bindings están acoplados con `MyLibC`. Podríamos intentar este refactoring:
+
+```Smalltalk
+FFITutorial class >> myLibrary [
+    ^ MyLibC
+]
+
+FFITutorial class >> ticksSinceStart [
+    ^ self ffiCall: #( uint clock() ) library: self myLibrary
+]
+
+FFITutorial class >> time [
+    ^ self ffiCall: #( uint time( NULL ) ) library: self myLibrary
+]
+```
+
+Aún así la solución que proporciona uFFI es aún más limpia:
+
+```Smalltalk
+FFITutorial class >> ffiLibrary [
+    ^ MyLibC
+]
+
+FFITutorial class >> ticksSinceStart [
+    ^ self ffiCall: #( uint clock() )
+]
+
+FFITutorial class >> time [
+    ^ self ffiCall: #( uint time( NULL ) )
+]
+```
+
