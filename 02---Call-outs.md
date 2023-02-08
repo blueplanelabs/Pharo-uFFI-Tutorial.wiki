@@ -201,7 +201,7 @@ FFITutorial class >> time [
 Aún así la solución que proporciona uFFI es aún más limpia:
 
 ```Smalltalk
-FFITutorial class >> ffiLibrary [
+FFITutorialWithFFILibrary class >> ffiLibrary [
     ^ MyLibC
 ]
 
