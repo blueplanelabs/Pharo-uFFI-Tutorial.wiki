@@ -1,6 +1,6 @@
 En esta sección se describe cómo utilizar uFFI en Pharo para realizar _call-outs_, es decir, llamadas a funciones externas.
 
-# Ejemplo función clock()
+# Ejemplo sencillo
 
 Suponemos que queremos invocar la función `clock` que forma parte de la librería estándar de C (`libc`).
 
