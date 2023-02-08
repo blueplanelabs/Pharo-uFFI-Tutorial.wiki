@@ -59,3 +59,44 @@ Cuando se invoca este _binding_ en Pharo, uFFI se ocupa de realizar las siguient
 * Realiza la llamada a la función C.
 * Por último, transforma el valor devuelto en un objeto Pharo.
 
+# Marshalling de valores
+
+La función foránea devuelve un tipo C `uint` (un conjunto de bytes que se extraen de la pila) que debe transformarse en un objeto de Pharo `SmallInteger`.
+
+Este proceso de transformación de valores entre diferentes representaciones internas se denomina **marshalling** y en muchos casos es gestionado automáticamente por uFFI en Pharo.
+
+Por ejemplo, uFFI realiza el marshalling automáticamente de los siguientes tipos estándar de C:
+
+* Los tipos `uint`, `int`, `ulong`, `long` son convertidos en Pharo integers (small o long integers dependiendo de la arquitectura).
+* Los tipos `float` y `double` de C son convertidos en Pharo floats.
+
+El problema del marshalling es que para interpretar correctamente el significado de una secuencia de bits es necesario tener en cuenta aspectos como la ordenación de bytes, el tamaño del tipo, el alineamiento, etc. y manejarlos correctamente. **Un objeto puede decirte lo que es, pero una secuencia de bits sólo es una secuencia de bits.**
+
+Por ejemplo, el valor C integer 0x0000000 (cuatro 0x00 seguidos) puede interpretarse como el small integer 0, el objeto `false` o un puntero `null` —dependiendo de la regla de marshalling seleccionada para realizar la inferencia del tipo. 
+
+# Bibliotecas
+
+Las bibliotecas suelen cambiar de nombre y localización en cada plataforma, con lo que se nos plantea el problema de cómo conseguir que nuestros bindings sean independientes de la plataforma.
+
+Una primera solución podría ser declarar un conjunto de bindings, uno por cada plataforma, y decidir en runtime qué binding invocar comprobando la plataforma:
+
+```Smalltalk
+FFITutorial class >> ticksSinceStart [
+    self platform isUnix ifTrue: [ ^ self ticksSinceStartUnix ].
+    self platform isOSX ifTrue: [ ^ self ticksSinceStartOSX ].
+    self platform isWindows ifTrue: [ ^ self ticksSinceStartWindows ].
+    self error: 'Non-supported platform'
+]
+
+FFITutorial class >> ticksSinceStartUnix [
+    ^ self ffiCall: #( uint clock() ) library: 'libc.so.6'
+]
+
+FFITutorial class >> ticksSinceStartOSX [
+    ^ self ffiCall: #( uint clock() ) library: 'libc.dylib'
+]
+
+FFITutorial class >> ticksSinceStartWindows [
+    ^ self ffiCall: #( uint clock() ) library: 'msvcrt.dll'
+]
+```
