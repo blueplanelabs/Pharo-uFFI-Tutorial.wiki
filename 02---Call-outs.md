@@ -100,3 +100,36 @@ FFITutorial class >> ticksSinceStartWindows [
     ^ self ffiCall: #( uint clock() ) library: 'msvcrt.dll'
 ]
 ```
+
+Sin embargo, esta solución tiene el problema de la repetición de código, con el consiguiente trabajo de mantenimiento cada vez que tengamos que modificar el diseño de nuestros bindings.
+
+Para resolver este problema uFFI plantea la opción de utilizar objetos _FFILibrary_ en lugar de simples strings como hemos hecho anteriormente. La diferencia es que este objeto puede abstraer las diferencias entre plataformas, de manera que los cambios quedan circunscritos a dicho objeto. Además, al ser un objeto y no un simple string, puede incorporar comportamiento más complejo, como por ejemplo la búsqueda dinámica de las bibliotecas en función de la plataforma.
+
+```Smalltalk
+FFILibrary subclass: #MyLibC
+instanceVariableNames: ''
+classVariableNames: ''
+package: 'FFITutorial'
+
+MyLibC >> unixModuleName [
+    ^ 'libc.so.6'
+]
+
+MyLibC >> macModuleName [
+    ^ 'libc.dylib'
+]
+
+MyLibC >> win32ModuleName [
+    "While this is not a proper 'libc', MSVCRT has the functions we
+need here."
+    ^ 'msvcrt.dll'
+]
+```
+
+Modificamos nuestro método de binding para utilizar el objeto biblioteca en lugar de un string:
+
+```Smalltalk
+ticksSinceStartWithMyLibC
+
+	^ self ffiCall: #( uint clock #(  ) ) library: MyLibC
+```
