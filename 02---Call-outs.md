@@ -24,7 +24,7 @@ Los `bindings` uFFI son clases y métodos que proporcionan una manera orientada 
 
 Para declarar este binding, creamos la clase `FFITutorial` en Pharo:
 
-```
+``` Smalltalk
 Object subclass: #FFITutorial
 	instanceVariableNames: ''
 	classVariableNames: ''
