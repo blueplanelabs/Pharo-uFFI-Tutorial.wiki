@@ -40,6 +40,8 @@ FFITutorial class >> ticksSinceStart
 
 En Linux la librería sería `libc.so.6` y en Windows `msvcrt.dll`.
 
+La declaración de la función invocada (primer argumento) consiste en un Array literal de strings en Pharo que contiene el tipo del valor retornado, el nombre de la función y sus argumentos en forma de otro Array (en nuestro ejemplo un Array vacío, ya que la función clock no recibe argumentos).
+
 Ya podemos utilizar el nuevo binding, para lo que podemos imprimir o inspeccionar el resultado de la siguiente expresión en un Playground de Pharo:
 
 ```Smalltalk
@@ -47,3 +49,13 @@ FFITutorial ticksSinceStart
 ```
 
 Debería devolver el número de _ticks_ de reloj transcurridos desde que el proceso de Pharo se inició.
+
+Cuando se invoca este _binding_ en Pharo, uFFI se ocupa de realizar las siguientes tareas necesarias para invocar la función foránea y devolver el resultado. En general:
+
+* uFFI busca la biblioteca especificada en el sistema anfitrión.
+* Una vez la encuentra, carga la biblioteca C en la memoria.
+* Indexa la función especificada dentro de la biblioteca.
+* Transforma los argumentos Pharo (si los hubiera) y los coloca en la pila.
+* Realiza la llamada a la función C.
+* Por último, transforma el valor devuelto en un objeto Pharo.
+
