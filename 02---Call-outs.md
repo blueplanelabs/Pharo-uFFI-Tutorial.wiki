@@ -30,4 +30,10 @@ Object subclass: #FFITutorial
 	classVariableNames: ''
 	package: 'FFITutorial'
 ```
+y un método de clase que utiliza el mensaje `ffiCall:library:` del marco uFFI para indicar la declaración de la función foránea (primer argumento) y dónde puede encontrarse (segundo argumento):
 
+```Smalltalk
+ticksSinceStart
+
+	^ self ffiCall: #( uint clock #(  ) ) library: 'libc.dylib'
+```
