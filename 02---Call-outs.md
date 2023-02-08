@@ -33,7 +33,17 @@ Object subclass: #FFITutorial
 y un método de clase que utiliza el mensaje `ffiCall:library:` del marco uFFI para indicar la declaración de la función foránea (primer argumento) y dónde puede encontrarse (segundo argumento):
 
 ```Smalltalk
-ticksSinceStart
+FFITutorial class >> ticksSinceStart
 
 	^ self ffiCall: #( uint clock #(  ) ) library: 'libc.dylib'
 ```
+
+En Linux la librería sería `libc.so.6` y en Windows `msvcrt.dll`.
+
+Ya podemos utilizar el nuevo binding, para lo que podemos imprimir o inspeccionar el resultado de la siguiente expresión en un Playground de Pharo:
+
+```Smalltalk
+FFITutorial ticksSinceStart
+```
+
+Debería devolver el número de _ticks_ de reloj transcurridos desde que el proceso de Pharo se inició.
