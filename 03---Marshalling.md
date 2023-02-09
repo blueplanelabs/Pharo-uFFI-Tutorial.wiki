@@ -222,7 +222,26 @@ ExternalAddress null
 => 16r00000000
 ```
 
-Por ejemplo, la función C `realloc` recibe 2 argumentos: el primero un puntero a una zona de memoria reservada previamente y el segundo el tamaño al que se va a intentar expandir dicha zona. Si como primer argumento se pasa un puntero NULL entonces funciona como la función `malloc`
+Por ejemplo, la función C `realloc` recibe 2 argumentos: el primero un puntero a una zona de memoria reservada previamente y el segundo el tamaño al que se va a intentar expandir dicha zona. Si como primer argumento se pasa un puntero NULL entonces funciona como la función `malloc`. 
 
+Definamos su binding en Pharo:
+
+```Smalltalk
+FFITutorialWithFFILibrary class>>realloc: anExternalAddress toSize: aSize
+	^ self ffiCall:
+		  #( void * realloc #( void * anExternalAddress , size_t aSize ) )
+```
+
+Si queremos usarlo para reservar un buffer de memoria nuevo, podemos obtener el puntero NULL de este modo:
+
+```Smalltalk
+FFITutorialWithFFILibrary realloc: ExternalAddress null toSize: 64
+```
+
+Pero también podemos pasar directamente el `nil` de Pharo y uFFI realizará el marshalling al puntero NULL:
+
+```Smalltalk
+FFITutorialWithFFILibrary realloc: nil toSize: 64
+```
 
 
