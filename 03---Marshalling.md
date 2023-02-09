@@ -213,13 +213,14 @@ FFITutorialWithFFILibrary free: anExternalAddress.
 
 ## Argumentos opcionales, puntero NULL y nil
 
-En C es habitual utilizar el puntero _NULL_ en funciones que reciben argumentos opcionales.
+En C es habitual utilizar el puntero `NULL` en funciones que reciben argumentos opcionales.
 
 Este puntero se puede obtener fácilmente en Pharo mediante:
 
 ```Smalltalk
 ExternalAddress null
-=> 16r00000000```
+=> 16r00000000
+```
 
 Por ejemplo, la función C `realloc` recibe 2 argumentos: el primero un puntero a una zona de memoria reservada previamente y el segundo el tamaño al que se va a intentar expandir dicha zona. Si como primer argumento se pasa un puntero NULL entonces funciona como la función `malloc`
 
