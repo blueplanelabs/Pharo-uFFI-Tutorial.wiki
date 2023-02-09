@@ -149,7 +149,7 @@ FFITutorialWithFFILibrary class >> absMinusFortyTwo [
 ]
 ``` 
 
-## Variables de instancia
+## Variables de instancia
 
 También es posible utilizar los valores de las variables de instacia como argumentos de las funciones. 
 
