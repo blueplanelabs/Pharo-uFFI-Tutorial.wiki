@@ -72,7 +72,9 @@ Por ejemplo, uFFI realiza el marshalling automáticamente de los siguientes tipo
 
 El problema del marshalling es que para interpretar correctamente el significado de una secuencia de bits es necesario tener en cuenta aspectos como la ordenación de bytes, el tamaño del tipo, el alineamiento, etc. y manejarlos correctamente. **Un objeto puede decirte lo que es, pero una secuencia de bits sólo es una secuencia de bits.**
 
-Por ejemplo, el valor C integer 0x0000000 (cuatro 0x00 seguidos) puede interpretarse como el small integer 0, el objeto `false` o un puntero `null` —dependiendo de la regla de marshalling seleccionada para realizar la inferencia del tipo. 
+Por ejemplo, el valor C integer 0x0000000 (cuatro 0x00 seguidos) puede interpretarse como el small integer 0, el objeto `false` o un puntero `null` —dependiendo de la regla de marshalling seleccionada para realizar la inferencia del tipo.
+
+![8 bytes, many meanings](https://raw.githubusercontent.com/blueplanelabs/Pharo-uFFI-Tutorial/main/images/8-bytes-many-meanings.jpg)
 
 # Bibliotecas multiplataforma
 
