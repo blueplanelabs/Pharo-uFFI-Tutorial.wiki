@@ -86,3 +86,68 @@ FFITutorial abs: Object new.
 => Error: Could not coerce arguments
 ```
 
+# Marshalling de C a Pharo
+
+En este caso, uFFI sólo se basa en la declaración del tipo de retorno del binding y transforma el valor de C en la clase más cercana en Pharo:
+
+* Un int en C es transformado en un SmallInteger o Large(Positive|Negative)Integer en Pharo, dependiendo del tamaño y del signo.
+* Un float o double en C es transformado en un Float en Pharo.
+
+# Bindings de argumentos de funciones
+
+Además de utilizar como argumentos los parámetros del método de binding, existen otras opciones:
+
+## Objetos literales
+
+uFFI soporta el uso de argumentos literales en la declaración de funciones C. 
+
+Por ejemplo, si quisiéramos definir una variante de `abs:` que retorne el valor absoluto de -42 podríamos definir el binding de este modo:
+
+```Smalltalk
+FFITutorialWithFFILibrary class >> absMinusFortyTwo [
+^ self ffiCall: #( int abs ( int -42 ) )
+]
+```
+
+## Variables de clase
+
+```Smalltalk
+Object subclass: #FFITutorialWithFFILibrary
+	instanceVariableNames: ''
+	classVariableNames: 'MagicNumber'
+	package: 'FFITutorial'
+
+FFITutorialWithFFILibrary class>>initialize
+
+	"Set this to -42 because.. Life, the Universe, and Everything."
+	MagicNumber := -42
+
+## Shared Pools
+
+Al igual que con las variables de clase, uFFI se integra igualmente con variables definidas en `shared pools`:
+
+```Smalltalk
+SharedPool subclass: #FFITutorialPool
+...
+classVariableNames: 'MagicNumber'
+...
+
+FFITutorialPool class >> initialize [
+    "Set this to -42 because.. Life, the Universe, and Everything."
+    MagicNumber := -42.
+]
+
+Object subclass: #FFITutorialWithFFILibrary
+...
+poolDictionaries: 'FFITutorialPool'
+...
+
+FFITutorialWithFFILibrary class >> absMinusFortyTwo [
+    ^ self ffiCall: #( int abs ( int MagicNumber ) )
+]
+``` 
+
+
+
+
+
