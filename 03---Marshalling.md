@@ -147,7 +147,8 @@ poolDictionaries: 'FFITutorialPool'
 FFITutorialWithFFILibrary class >> absMinusFortyTwo [
     ^ self ffiCall: #( int abs ( int MagicNumber ) )
 ]
-``` 
+```
+
 
 ## Variables de instancia
 
