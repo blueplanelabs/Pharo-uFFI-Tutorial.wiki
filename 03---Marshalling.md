@@ -18,3 +18,13 @@ Podemos comprobar que funciona el nuevo binding:
 FFITutorialWithFFILibrary abs: -42 
 => 42
 ```
+
+# Marshalling
+
+Del ejemplo anterior podríamos deducir que uFFI copia directamente el valor del parámetro Pharo a C; sin embargo, las representaciones internas en Pharo y C son diferentes, con lo que el marshalling no es tan directo. Cada transformación tipo-a-tipo tiene unas reglas específicas que uFFI sigue para mantener una correcta representación.
+
+## De Pharo a C (demarshalling)
+
+
+
+
