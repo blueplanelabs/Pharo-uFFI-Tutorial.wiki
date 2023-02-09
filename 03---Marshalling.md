@@ -98,7 +98,7 @@ En este caso, uFFI sólo se basa en la declaración del tipo de retorno del bind
 Además de utilizar como argumentos los parámetros del método de binding, existen otras opciones:
 
 
-## Objetos literales
+## Objetos literales
 
 uFFI soporta el uso de argumentos literales en la declaración de funciones C. 
 
@@ -110,7 +110,7 @@ FFITutorialWithFFILibrary class >> absMinusFortyTwo [
 ]
 ```
 
-## Variables de clase
+## Variables de clase
 
 ```Smalltalk
 Object subclass: #FFITutorialWithFFILibrary
