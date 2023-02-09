@@ -147,7 +147,26 @@ FFITutorialWithFFILibrary class >> absMinusFortyTwo [
 ]
 ``` 
 
+## Variables de instancia
 
+También es posible utilizar los valores de las variables de instacia como argumentos de las funciones. 
+
+Por ejemplo:
+
+```Smalltalk
+
+Object subclass: #FFITutorialWithFFILibrary
+	instanceVariableNames: 'valor'
+	classVariableNames: ''
+	poolDictionaries: 'FFITutorialPool'
+	package: 'FFITutorial'
+
+FFITutorialWithFFILibrary>>initialize
+	valor := -10
+
+FFITutorialWithFFILibrary>>absValor
+	^ self ffiCall: #( int abs #( int valor ) )
+```
 
 
 
