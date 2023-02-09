@@ -33,7 +33,56 @@ Esta representación interna de Pharo require que uFFI transforme entre SmallInt
 * El valor de SmallInteger en Pharo se transforma en el valor en C con un desplazamiento lógico de 1 bit hacia la izquierda. Por ejemplo, el valor 2, representado mediante 2r101, se desplazará: 2r101 >> 1, transformándose en 2r10.
 * Un valor int en C (representable en 31/61 bits o menos) se transforma en un SmallInteger de Pharo desplazándolo 1 bit a la izquierda e incrementándolo en 1. P.ej: (2r10 << 1) + 1, transformando 2r10 en 2r101.
 
+### Reglas de demarshalling
 
+Cuando uFFI convierte de objetos Pharo a tipos C decide las reglas de transformación empleadas en tiempo de ejecución en base a la clase del objeto Pharo y al tipo C declarado en el binding.
 
+En nuestro ejemplo del binding `abs:` las reglas que aplica son las siguientes:
 
+* SmallIntegers en imágenes de 32 bits son transformados directamente en ints, ya que 31 bits pueden expresarse siempre en 32 bits y no hay posibilidad de overflow.
+
+```Smalltalk
+FFITutorial abs: -42.
+=> 42
+
+FFITutorial abs: SmallInteger maxVal negated.
+=> 1073741823
+```
+* SmallIntegers en imágenes de 64 bits pueden desbordar al convertirse a int en C (siguen siendo de 32 bits en la mayoría de hosts de 64 bits), con lo que son truncados por uFFI. Como el `maxVal` de 64 bits en Pharo SmallInteger son 60 bits a `1` (más un bit de signo), uFFI lo trunca a 32 bits a `1`, que en C es el complemento a 2 del valor -1.
+
+```Smalltalk
+FFITutorial abs: SmallInteger maxVal negated.
+=> 1
+```
+
+* LargeIntegers en Pharo tienen precisión "infinita" (no tienen `maxVal`), con lo que no existe un tipo correspondiente en C y uFFI lanzá un error.
+
+```Smalltalk
+FFITutorial abs: SmallInteger maxVal * -10.
+=> Error: Could not coerce arguments
+```
+
+* Los Pharo floats son truncados para producir un valor entero:
+
+```Smalltalk
+FFITutorial abs: Float pi.
+=> 3
+```
+
+* Sin embargo, si los valores de float son demasiado grandes para 32 bits, entonces se pueden producir resultados extraños debidos a la `coercion`:
+
+```Smalltalk
+FFITutorial abs: SmallInteger maxVal * Float pi.
+=> -2147483648 "in 32-bit Pharo images"
+
+FFITutorial abs: SmallInteger maxVal * Float pi.
+=> 2007355392 "in 64-bit Pharo images"
+```
+
+* Otros objetos Pharo que son incompatibles con el tipo C son rechazados y lanzan una excepción:
+
+```Smalltalk
+FFITutorial abs: Object new.
+=> Error: Could not coerce arguments
+```
 
