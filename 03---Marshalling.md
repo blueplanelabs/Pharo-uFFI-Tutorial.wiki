@@ -171,5 +171,46 @@ FFITutorialWithFFILibrary>>absValor
 	^ self ffiCall: #( int abs #( int valor ) )
 ```
 
+# Marshalling de punteros en C
+
+uFFI soporta punteros en C introduciendo el objeto _ExternalAddress_ que representa una dirección de memoria: desde NULL hasta 2^32 o 2^64, en imágenes de 32 bits y 64 bits, respectivamente.
+
+Ejemplo con la función `malloc`:
+
+```Smalltalk
+FFITutorialWithFFILibrary class>>malloc: aSize
+	^ self ffiCall: #( void * malloc #( size_t aSize ) )
+```
+
+Podemos intentar reservar un buffer de memoria en el heap de 64 bytes:
+
+```Smalltalk
+FFITutorialWithFFILibrary malloc: 64
+=> a ExternalAddress```
+
+Mientras que si tratamos de reservar más memoria de la disponible obtendremos un puntero NULL:
+
+```Smalltalk
+FFITutorialWithFFILibrary malloc: SmallInteger maxVal
+=> 16r00000000```
+
+Los punteros, además de resultados de las funciones, pueden usarse como argumentos de las mismas.
+
+Por ejemplo, la función `free` recibe un puntero a una zona de memoria (que ha de haberse reservado con malloc) y libera esa reserva de memoria:
+
+```Smalltalk
+FFITutorialWithFFILibrary class >>free: anExternalAddress
+	^ self ffiCall: #( void free #( void * anExternalAddress ) )
+```
+
+y podemos usarlo de este modo:
+
+```Smalltalk
+anExternalAddress := FFITutorialWithFFILibrary malloc: 128.
+
+FFITutorialWithFFILibrary free: anExternalAddress.
+```
+
+
 
 
