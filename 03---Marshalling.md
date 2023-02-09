@@ -121,6 +121,7 @@ FFITutorialWithFFILibrary class>>initialize
 
 	"Set this to -42 because.. Life, the Universe, and Everything."
 	MagicNumber := -42
+```
 
 ## Shared Pools
 
