@@ -48,7 +48,7 @@ Ya podemos utilizar el nuevo binding, para lo que podemos imprimir o inspecciona
 FFITutorial ticksSinceStart
 ```
 
-Debería devolver el número de _ticks_ de reloj transcurridos desde que el proceso de Pharo se inició.
+El resultado debería ser el número de _ticks_ de reloj transcurridos desde que el proceso de Pharo se inició.
 
 Cuando se invoca este _binding_ en Pharo, uFFI se ocupa de realizar las siguientes tareas necesarias para invocar la función foránea y devolver el resultado. En general:
 
