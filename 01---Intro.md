@@ -6,7 +6,7 @@ Estos recursos externos normalmente consisten en bibliotecas compartidas, que to
 
 # Problemática que resuelve
 
-El uso de código externo mediante FFI es muy diferente a otras situaciones a las que estamos acostumbrados, como el "include" de código fuente, llamadas a bibliotecas de terceros o al código de las bibliotecas estándar que forman parte del entorno de desarrollo del lenguaje de programación que utilizamos. En todos estos casos, el compilador puede enlazar (_linkar_) estos diferentes códigos y estructuras de datos ya que tienen una _interfaz binaria_ (_Application Binary Interface_ o ABI, en inglés) compatible.
+El uso de código externo mediante FFI es muy diferente a otras situaciones a las que estamos acostumbrados, como el "include" de código fuente, llamadas a bibliotecas de terceros o al código de las bibliotecas estándar que forman parte del entorno de desarrollo del lenguaje de programación que utilizamos. En todos estos casos, el compilador puede enlazar (_linkar_) estos diferentes códigos y estructuras de datos, ya que tienen una _interfaz binaria de aplicación_ (_Application Binary Interface_ o ABI, en inglés) compatible entre sí.
 
 Las **ABIs** cubren aspectos como:
 
