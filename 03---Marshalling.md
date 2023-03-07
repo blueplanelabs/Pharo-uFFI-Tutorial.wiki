@@ -258,7 +258,7 @@ FFITutorialWithFFILibrary realloc: nil toSize: 64
 Los objetos básicos de Pharo (integers, floats, strings, boolean, characters) se representan en memoria de manera diferente a como lo hacen en C. Es más, algunos de ellos no se pueden representar fácilmente en el otro lenguaje. Por ejemplo, en Pharo los enteros pueden tener cualquier precisión, mientras que en C existe desbordamiento y son truncados.
 
 
-## Integers
+## Enteros
 
 Los tipos enteros del lenguaje (`short`, `int` y sus versiones sin signo y largas) tienen un tamaño prefijado. Por ejemplo, en el caso de `int` será de 32 bits en una máquina de 32 bits y de 64 bits en una máquina de 64 bits. Los valores que no pueden ser representados en estos tamaños simplemente son truncados.
 
@@ -330,7 +330,7 @@ En este caso, uFFI se ocupará de realizar las siguientes transformaciones:
 * Si un valor float en Pharo se usa con un argumento de tipo `float` en C, el valor de Pharo se convierte previamente a una precisión simple.
 * Los valores float retornados por una función en C serán convertidos a la precisión doble que se utiliza en Pharo. Si el tipo utilizado en C es `float` entonces se añadirán digitos de "ruido" para completar su representación.
 
-## Characters
+## Caracteres
 
 En C los caractéres se representan mediante el tipo `char`. Por motivos históricos (C precede a la definición de estándares como Unicode) este tipo representa un valor numérico que se almacena en un byte y representa los valores de un carácter ASCII. Sin embargo, muchos idiomas tienen más caracteres de los que pueden representarse en un byte.
 
@@ -344,6 +344,7 @@ Las reglas de _marshalling_ que aplica uFFI en estos casos son las siguientes:
 En consecuencia hay que tener atención a cómo utiliza la biblioteca C esos valores `char`, ya que los códigos ASCII no coinciden necesariamente con los de Unicode (tan sólo en sus primeros 127 valores).
 
 ## Booleans
+
 
 
 
