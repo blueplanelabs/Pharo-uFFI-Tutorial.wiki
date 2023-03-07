@@ -292,3 +292,11 @@ Esto puede constatarse evaluando la siguiente expresión en Pharo:
 => LargePositiveInteger
 ``` 
 
+Aunque en el caso de los enteros uFFI se ocupará de realizar las transformaciones necesarias, es importante que el desarrollador tenga cuidado al intercambiar valores enteros entre Pharo y C, teniendo presente lo siguiente:
+
+* Es importante definir los tipos del resultado o de los argumentos como `int` sólo si coinciden con el tipo utilizado por la biblioteca C. Por ejemplo, no tratar un `long` como `int` o un entero sin signo como uno con signo.
+* Asegurarse que los valores enteros en Pharo usados como argumentos encajarán en el tipo del argumento porque de lo contrario serán truncados.
+
+## Números en punto flotante
+
+
