@@ -408,7 +408,7 @@ long         4               4                   8                  8
 ulong        4               4                   8                  8
 ```
 
-## Alias
+## Alias
 
 Para facilitar que se puedan copiar y pegar las definiciones de las funciones C como especificación del _binding_, uFFI define el siguiente conjunto de alias de tipos de datos comúnmente empleados a tipos FFI:
 
