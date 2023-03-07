@@ -345,6 +345,26 @@ En consecuencia hay que tener atención a cómo utiliza la biblioteca C esos val
 
 ## Booleans
 
+Desde el estándar C99 existe el tipo `bool` en C que soporta los valores `true` y `false` definidos en `stdbool.h`.
+
+Los valores boolean en Pharo se representan directamente en C si se utiliza el tipo `bool` en la definición del _binding_.
+
+Por ejemplo:
+
+En C:
+```C
+void printBoolean(bool b) {
+    printf("Boolean: %d\n", b);
+}
+```
+
+En Pharo:
+```Smalltalk
+FFITutorial class >> printBoolean: b
+    ^ self ffiCall: #( void printBoolean ( bool b ) )
+````
+
+
 
 
 
