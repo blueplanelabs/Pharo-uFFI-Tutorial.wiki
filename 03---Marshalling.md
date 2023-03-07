@@ -69,7 +69,7 @@ FFITutorial abs: Float pi.
 => 3
 ```
 
-* Sin embargo, si los valores de float son demasiado grandes para 32 bits, entonces se pueden producir resultados extraños debidos a la `coercion`:
+* Sin embargo, si los valores de float son demasiado grandes para 32 bits, entonces se pueden producir resultados extraños debidos a la _coercion_:
 
 ```Smalltalk
 FFITutorial abs: SmallInteger maxVal * Float pi.
