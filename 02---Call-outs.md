@@ -109,9 +109,9 @@ Para resolver este problema uFFI plantea la opción de utilizar objetos _FFILibr
 
 ```Smalltalk
 FFILibrary subclass: #MyLibC
-instanceVariableNames: ''
-classVariableNames: ''
-package: 'FFITutorial'
+    instanceVariableNames: ''
+    classVariableNames: ''
+    package: 'FFITutorial'
 
 MyLibC >> unixModuleName [
     ^ 'libc.so.6'
@@ -142,17 +142,17 @@ De esta forma, este código funcionará en las 3 plataformas sin necesidad de re
 
 Los métodos `unixModuleName`, `win32ModuleName` y `macModuleName` nos permiten buscar las bibliotecas con diferentes estrategias según la plataforma.
 
-Por defecto, si estos métodos retornan paths relativos la búsqueda se realizará a partir del directorio por defecto de bibliotecas en el sistema o adyacente al directorio de la VM utilizada. Si el valor retornado es un path absoluto, entonces se ignoran los directorios por defecto de la plataforma y la búsqueda se realizan únicamente en ese path específico.
+Por defecto, si estos métodos retornan paths relativos entonces la búsqueda se realizará a partir del directorio por defecto de bibliotecas en el sistema o adyacente al directorio de la VM utilizada. Si el valor retornado es un path absoluto, entonces se ignoran los directorios por defecto de la plataforma y la búsqueda se realizan únicamente en ese path específico.
 
 Por ejemplo, para limitar la búsqueda de `libc.so.6` en el directorio `/usr/bin` podemos definir el método `unixModuleName` de esta manera:
 
 ```Smalltalk
 MyLibC >> unixModuleName [
-^ '/usr/bin/libc.so.6'
+    ^ '/usr/bin/libc.so.6'
 ]
 ```
 
-Ejemplos más complejos permiten buscar las bibliotecas en diferentes localizaciones potenciales (por ejemplo, utilizadas por distintas distribuciones de Linux):
+Ejemplos más complejos permiten buscar las bibliotecas en diferentes localizaciones potenciales (por ejemplo, en las utilizadas por distintas distribuciones de Linux):
 
 ```Smalltalk
 CairoLibrary >> unixModuleName [
