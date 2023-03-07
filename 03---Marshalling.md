@@ -193,20 +193,22 @@ Podemos intentar reservar un buffer de memoria en el heap de 64 bytes:
 
 ```Smalltalk
 FFITutorialWithFFILibrary malloc: 64
-=> a ExternalAddress```
+=> a ExternalAddress
+```
 
 Mientras que si tratamos de reservar más memoria de la disponible obtendremos un puntero NULL:
 
 ```Smalltalk
 FFITutorialWithFFILibrary malloc: SmallInteger maxVal
-=> 16r00000000```
+=> 16r00000000
+```
 
 Los punteros, además de resultados de las funciones, pueden usarse como argumentos de las mismas.
 
-Por ejemplo, la función `free` recibe un puntero a una zona de memoria (que ha de haberse reservado con malloc) y libera esa reserva de memoria:
+Por ejemplo, la función `free` recibe un puntero a una zona de memoria (que ha de haberse reservado con `malloc`) y libera esa reserva de memoria:
 
 ```Smalltalk
-FFITutorialWithFFILibrary class >>free: anExternalAddress
+FFITutorialWithFFILibrary class>>free: anExternalAddress
 	^ self ffiCall: #( void free #( void * anExternalAddress ) )
 ```
 
