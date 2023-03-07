@@ -168,6 +168,9 @@ Object subclass: #FFITutorialWithFFILibrary
 	poolDictionaries: 'FFITutorialPool'
 	package: 'FFITutorial'
 
+FFITutorialWithFFILibrary>>ffiLibrary
+	^ MyLibC
+
 FFITutorialWithFFILibrary>>initialize
 	valor := -10
 
