@@ -364,6 +364,79 @@ FFITutorial class >> printBoolean: b
     ^ self ffiCall: #( void printBoolean ( bool b ) )
 ````
 
+# Tipos de datos predefinidos
+
+Para facilitar la especificación de las llamadas (_call-out_) a C, uFFI ha definido tipos de datos predefinidos para todos los tipos estándar y también algunos alias que permiten definir las llamadas copiando la _firma_ de las funciones C.
+
+## Enteros de tamaño fijo
+
+Se define el siguiente conjunto de tipos enteros de tamaño fijo, independientemente de la plataforma:
+
+```
+Type   Byte Size  Signed
+------------------------
+int8      1         Yes
+int16     2         Yes
+int32     4         Yes
+int64     8         Yes
+uint8     1         No
+uint16    2         No
+uint32    4         No
+uint64    8         No
+```
+
+## Tipos de punto flotante
+
+```
+Type      IEEE-754    Mantissa    Exponent    Common Name
+------------------------------------------------------------------
+float16   binary16     11 bits     5 bits      Half Precision
+float32   binary32     24 bits     8 bits      Single Precision
+float64   binary64     53 bits    11 bits      Double Precision
+float128  binary128   113 bits    15 bits      Quadruple precision
+```
+
+## Tipos dependientes de la plataforma
+
+Los siguientes tipos son definidos en función de la plataforma:
+
+```
+Type    32 bits size    Windows (64 bits)   Linux (64 bits)   OS X (64 bits)
+----------------------------------------------------------------------------
+size_t       4               8                   8                  8
+long         4               4                   8                  8
+ulong        4               4                   8                  8
+```
+
+## Alias
+
+Para facilitar que se puedan copiar y pegar las definiciones de las funciones C como especificación del _binding_, uFFI define el siguiente conjunto de alias de tipos de datos comúnmente empleados a tipos FFI:
+
+```
+Alias         Target Type
+--------------------------
+unsignedByte   uint8
+unsignedChar   uint8
+uchar          uint8
+byte           uint8
+sbyte          int8
+schar          int8
+signedByte     int8
+signedChar     int8
+unsignedShort  uint16
+ushort         uint16
+short          int16
+signedShort    int16
+uint           uint32
+int            int32
+signedLong     int32
+unsignedLong   uint32
+longlong       int64
+ulonglong      uint64
+shortFloat     float16
+float          float32
+double         float64
+```
 
 
 
