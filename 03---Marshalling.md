@@ -330,3 +330,20 @@ En este caso, uFFI se ocupará de realizar las siguientes transformaciones:
 * Si un valor float en Pharo se usa con un argumento de tipo `float` en C, el valor de Pharo se convierte previamente a una precisión simple.
 * Los valores float retornados por una función en C serán convertidos a la precisión doble que se utiliza en Pharo. Si el tipo utilizado en C es `float` entonces se añadirán digitos de "ruido" para completar su representación.
 
+## Characters
+
+En C los caractéres se representan mediante el tipo `char`. Por motivos históricos (C precede a la definición de estándares como Unicode) este tipo representa un valor numérico que se almacena en un byte y representa los valores de un carácter ASCII. Sin embargo, muchos idiomas tienen más caracteres de los que pueden representarse en un byte.
+
+En el caso de Pharo, los caracteres se representan mediante el valor numérico (_codepoint) que les asigna el estándar Unicode.
+
+Las reglas de _marshalling_ que aplica uFFI en estos casos son las siguientes:
+
+* Cuando se envía un valor Pharo a un argumento de tipo `char` se trunca el valor de su _codepoint_ para almacenarse en un byte.
+* Los valores `char` devueltos por una función C se interpretan como un caracter en Pharo con dicho valor como _codepoint_.
+
+En consecuencia hay que tener atención a cómo utiliza la biblioteca C esos valores `char`, ya que los códigos ASCII no coinciden necesariamente con los de Unicode (tan sólo en sus primeros 127 valores).
+
+## Booleans
+
+
+
