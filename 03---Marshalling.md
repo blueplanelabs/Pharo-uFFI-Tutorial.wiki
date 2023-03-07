@@ -257,6 +257,7 @@ FFITutorialWithFFILibrary realloc: nil toSize: 64
 
 Los objetos básicos de Pharo (integers, floats, strings, boolean, characters) se representan en memoria de manera diferente a como lo hacen en C. Es más, algunos de ellos no se pueden representar fácilmente en el otro lenguaje. Por ejemplo, en Pharo los enteros pueden tener cualquier precisión, mientras que en C existe desbordamiento y son truncados.
 
+
 ## Integers
 
 Los tipos enteros del lenguaje (`short`, `int` y sus versiones sin signo y largas) tienen un tamaño prefijado. Por ejemplo, en el caso de `int` será de 32 bits en una máquina de 32 bits y de 64 bits en una máquina de 64 bits. Los valores que no pueden ser representados en estos tamaños simplemente son truncados.
