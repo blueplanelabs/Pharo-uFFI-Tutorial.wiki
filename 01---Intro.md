@@ -2,7 +2,7 @@
 
 FFI significa **Interfaz de Función Foránea** (_Foreign Function Interface_) y se refiere a un mecanismo que se encuentra en algunos lenguajes de programación que permite que el software escrito en dicho lenguaje pueda utilizar recursos (funciones o estructuras de datos) que fueron escritos y compilados en un lenguaje de programación diferente.
 
-Estos recursos externos normalmente son librerías compartidas, que toman la forma de ficheros `.so` en Linux, ficheros `.dll` en Windows o `.dylib` en Mac OS.
+Estos recursos externos normalmente consisten en bibliotecas compartidas, que toman la forma de ficheros `.so` en Linux, ficheros `.dll` en Windows o `.dylib` en Mac OS.
 
 # Problemática que resuelve
 
