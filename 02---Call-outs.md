@@ -2,7 +2,7 @@ En esta sección se describe cómo utilizar uFFI en Pharo para realizar _call-ou
 
 # Ejemplo sencillo
 
-Suponemos que queremos invocar la función `clock` que forma parte de la librería estándar de C (`libc`).
+Supongamos que queremos invocar la función `clock` que forma parte de la librería estándar de C (`libc`).
 
 La declaración de esta función podemos consultarla con un simple `man clock` y es la siguiente:
 
