@@ -20,7 +20,7 @@ De momento, para simplificar, vamos a considerar que el valor retornado es un n�
 
 Para poder llamar a la función `clock` desde Pharo, necesitamos definir un _vínculo_ (**binding**) entre un método de Pharo y esta función.
 
-Los `bindings` uFFI son clases y métodos que proporcionan una manera orientada a objetos de acceder a bibliotecas C, implementando el `pegamento` necesario para enlazar el mundo Pharo y el mundo C.
+Los `bindings` uFFI son clases y métodos que proporcionan una manera orientada a objetos de acceder a bibliotecas C, implementando el _pegamento_ necesario para enlazar el mundo Pharo y el mundo C.
 
 Para declarar este binding, creamos la clase `FFITutorial` en Pharo:
 
