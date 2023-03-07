@@ -299,4 +299,34 @@ Aunque en el caso de los enteros uFFI se ocupará de realizar las transformacion
 
 ## Números en punto flotante
 
+Los números en punto flotante se representan en C con los tipos `float` o `double`. Ambos tipos tienen una precisión limitada, siendo el primero un tipo que representa un número en punto flotante de precisión simple y el segundo un número en punto flotante de precisión doble.
+
+Ejecutando el siguiente código C podemos comprobar como se pierde precisión en cada uno de estos dos tipos C:
+
+```C
+void printFloatingPointNumbers(){
+    //Both floating point numbers should have the same value
+    float x = 3.141592653589793238;
+    double y = 3.141592653589793238;
+    printf("Float is: %20.18f\n", x);
+    printf("Double is: %20.18f\n", y);
+}
+```
+
+El ejemplo anterior genera el siguiente resultado:
+
+```
+Float is: 3.141592741012573242
+Double is: 3.141592653589793116
+```
+
+Se puede apreciar que ambos tipos pierden precisión, si bien, el tipo `float` pierde más precisión que el `double`.
+
+En Pharo los números de punto flotante son de precisión doble.
+
+En este caso, uFFI se ocupará de realizar las siguientes transformaciones:
+
+* Si un valor float en Pharo se usa con un argumento de tipo `double` en C, entonces su valor se copiará tal cual.
+* Si un valor float en Pharo se usa con un argumento de tipo `float` en C, el valor de Pharo se convierte previamente a una precisión simple.
+* Los valores float retornados por una función en C serán convertidos a la precisión doble que se utiliza en Pharo. Si el tipo utilizado en C es `float` entonces se añadirán digitos de "ruido" para completar su representación.
 
