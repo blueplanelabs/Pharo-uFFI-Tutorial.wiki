@@ -10,7 +10,7 @@ El uso de código externo mediante FFI es muy diferente a otras situaciones a la
 
 Las **ABIs** cubren aspectos como:
 
-* Tamaños, disposición y alineamiento de los tipos de datos.
+* Tamaño, disposición y alineamiento de los tipos de datos.
 * La convención de llamada, que controla cómo se pasan los argumentos de las funciones y se recuperan los valores devueltos; por ejemplo, si todos los parámetros se pasan a la pila o si algunos parámetros pasan a los registros, qué registros se utilizan para qué parámetros de una función, y qué parámetro pasa primero a la pila, si pasa el primero o el último.
 * Cómo una aplicación debería realizar llamadas al sistema del sistema operativo.
 * El formato binario de los archivos objeto de las librerías de programa, etc.
