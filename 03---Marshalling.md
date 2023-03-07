@@ -276,7 +276,7 @@ void overflowing_uint(){
 }
 ```
 
-Si ejecutamos estas funciones obtendremos el siguiente resultado:
+Si ejecutamos estas funciones obtendremos los siguientes resultados:
 
 ```
 Overflowing int: 2147483647 + 1 = -2147483648
