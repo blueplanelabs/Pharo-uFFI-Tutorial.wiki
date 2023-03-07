@@ -343,7 +343,7 @@ Las reglas de _marshalling_ que aplica uFFI en estos casos son las siguientes:
 
 En consecuencia hay que tener atención a cómo utiliza la biblioteca C esos valores `char`, ya que los códigos ASCII no coinciden necesariamente con los de Unicode (tan sólo en sus primeros 127 valores).
 
-## Booleans
+## Booleans
 
 Desde el estándar C99 existe el tipo `bool` en C que soporta los valores `true` y `false` definidos en `stdbool.h`.
 
