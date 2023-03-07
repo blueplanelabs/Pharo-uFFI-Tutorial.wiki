@@ -283,5 +283,12 @@ Overflowing int: 2147483647 + 1 = -2147483648
 Overflowing unsigned int: 4294967295 + 1 = 0
 ```
 
+A diferencia de C, en Pharo los enteros tienen un almacenamiento con un tamaño que se decide dinámicamente para acomodar el valor que se quiere representar. Por ejemplo, `SmallInteger` se usa para los valores enteros que se pueden representar con 31 bits en máquinas de 32 bits o con 61 bits en máquinas de 64 bits. Una vez se supera ese valor, se utiliza la clase `Large(Positive|Negative)Integer` para representar esos valores que requieren de un almacenamiento mayor.
 
+Esto puede constatarse evaluando la siguiente expresión en Pharo:
+
+```Smalltalk
+(SmallInteger maxVal + 1) class
+=> LargePositiveInteger
+``` 
 
