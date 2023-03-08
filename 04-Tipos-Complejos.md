@@ -52,3 +52,18 @@ Object subclass: #FFITutorialWithAliases
 	package: 'FFITutorial'
 ```
 
+## Vectores
+
+Pendiente.
+
+## Estructuras
+
+Pendiente.
+
+## Enumeraciones
+
+Pendiente.
+
+## Uniones
+
+Pendiente.
